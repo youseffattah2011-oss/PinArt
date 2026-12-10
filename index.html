@@ -218,12 +218,52 @@ label .cs,.fields .cs,.wide .cs{flex:0 0 auto;width:100%}
 
 .seg{scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.seg::-webkit-scrollbar{display:none}
 .seg button{flex:1 0 auto;scroll-snap-align:center;padding:.35rem 1rem}
+
+.win,.wmain,.wscroll{display:contents}.sb,.tb,.pb{display:none}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+:root{--gw:rgba(255,255,255,.36);--gs:rgba(255,255,255,.34);--gl:rgba(255,255,255,.65);--wd:rgba(10,8,30,0)}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(55% 50% at 12% 18%,#ff6a95 0,transparent 62%),radial-gradient(50% 55% at 88% 12%,#7b5cff 0,transparent 62%),radial-gradient(60% 60% at 82% 90%,#30c0ff 0,transparent 62%),radial-gradient(48% 50% at 14% 92%,#3ddc97 0,transparent 62%),radial-gradient(35% 35% at 50% 50%,#ffd23f55 0,transparent 70%),#3a2570;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--wd);pointer-events:none}
+.dock{display:none}
+.mbar{inset-inline:20px;max-width:1280px;height:44px;background:linear-gradient(90deg,rgba(255,110,165,.5),rgba(170,125,235,.5));backdrop-filter:blur(28px) saturate(1.9);-webkit-backdrop-filter:blur(28px) saturate(1.9);box-shadow:0 0 0 1.5px rgba(124,92,255,.7),0 0 26px 2px rgba(124,92,255,.5),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.3),0 10px 30px rgba(30,10,80,.3)}
+.mbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.25) 100%)}
+.win{display:flex;position:fixed;top:72px;bottom:22px;inset-inline:20px;max-width:1280px;margin:0 auto;direction:ltr;border-radius:26px;overflow:hidden;background:var(--gw);backdrop-filter:blur(38px) saturate(1.9) brightness(1.04);-webkit-backdrop-filter:blur(38px) saturate(1.9) brightness(1.04);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25),inset 0 0 0 1px var(--gl),0 0 0 .5px rgba(0,0,0,.35),0 40px 90px rgba(20,8,70,.5);animation:winIn .7s cubic-bezier(.2,1.1,.4,1) 3s both}
+.win::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(130deg,rgba(255,255,255,.4) 0,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 78%,rgba(255,255,255,.22) 100%)}
+@keyframes winIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.sb{display:flex;flex-direction:column;gap:2px;direction:rtl;width:236px;flex:none;overflow-y:auto;padding:14px 12px 20px;background:var(--gs);border-right:1px solid var(--gl);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);scrollbar-width:none}
+.sbc .sb{display:none}
+.tls{display:flex;gap:8px;direction:ltr;padding:2px 6px 14px}.tls i{width:13px;height:13px;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);transition:filter .15s}.tls i:hover{filter:brightness(1.15) saturate(1.3)}.tls .r{background:#ff5f57}.tls .y{background:#febc2e}.tls .g{background:#28c840}
+.sbh{font-size:.72rem;font-weight:700;color:var(--mu);padding:12px 10px 4px}
+.sbi{display:flex;align-items:center;gap:.6rem;width:100%;border:0;background:none;color:var(--tx);padding:.28rem .6rem;border-radius:10px;text-align:right;font-weight:500;transition:background .18s,transform .15s}
+.sbi .ic{width:20px;height:20px;stroke:var(--tx)}.sbi span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbi em{font-style:normal;font-size:.75rem;color:var(--mu)}
+.sbi:hover{background:rgba(255,255,255,.28)}.sbi:active{transform:scale(.97)}
+.sbi.on{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.38));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 8px rgba(30,10,80,.18);color:#15131f;font-weight:700}.sbi.on em{color:#4d4860}
+.wmain{display:flex;flex-direction:column;flex:1;min-width:0;direction:rtl}
+.tb{direction:ltr;display:flex;align-items:center;gap:1rem;height:56px;flex:none;padding:0 16px;border-bottom:1px solid var(--gl);background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,0))}
+.tbn{display:flex;gap:6px;direction:ltr}.tbb,.tbs button{display:grid;place-items:center;width:36px;height:30px;border:0;border-radius:999px;color:var(--tx);background:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(20,10,60,.2);transition:transform .15s,background .15s}
+.tbb:hover:not(:disabled),.tbs button:hover{background:rgba(255,255,255,.62)}.tbb:active,.tbs button:active{transform:scale(.92)}.tbb:disabled{opacity:.35}
+.tbt{flex:1;text-align:center;font-size:1.05rem;color:var(--tx)}.tbr{display:flex;align-items:center;gap:.7rem;direction:rtl}
+.tbs{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.28);direction:ltr}.tbs button{width:34px;height:26px;box-shadow:none;background:none}.tbs button.on{background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(20,10,60,.22);color:#15131f}
+.tb input{width:200px;border-radius:999px;padding:.3rem 1rem;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 2px rgba(20,10,60,.15);border:1px solid var(--gl);color:var(--tx)}
+.wscroll{display:block;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+.wscroll main{max-width:1020px;margin:0 auto;padding:24px 32px 48px}
+.pb{display:flex;justify-content:space-between;flex:none;height:30px;align-items:center;padding:0 18px;font-size:.78rem;color:var(--mu);border-top:1px solid var(--gl);background:rgba(255,255,255,.14)}
+.row>#q{display:none}
+.toast{bottom:56px}
+body.rvl .rgrid{grid-template-columns:1fr;gap:.5rem}body.rvl .rgrid .rt{aspect-ratio:auto;height:68px;display:flex;align-items:center;gap:1rem;border-radius:16px;padding:4px}
+body.rvl .rgrid .rt img{width:60px;height:60px;border-radius:12px;flex:none}body.rvl .rgrid .rt figcaption{position:static;background:none;color:var(--tx);padding:0;flex:1;font-size:1rem}
+body.rvl .rgrid .rt .ck{position:static;margin-inline-end:.5rem}
+}
+:root[data-theme="dark"]{--gw:rgba(28,24,58,.5);--gs:rgba(20,16,45,.4);--gl:rgba(255,255,255,.16);--wd:rgba(10,8,30,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gw:rgba(28,24,58,.5);--gs:rgba(20,16,45,.4);--gl:rgba(255,255,255,.16);--wd:rgba(10,8,30,.5)}}
 </style>
 </head>
 <body>
 <div class="splash" id="splash"><div class="srays"></div><svg class="sburst" viewBox="-100 -100 200 200"><polygon id="sburst" fill="#ff5c9a" stroke="#15131f" stroke-width="5" stroke-linejoin="round"/></svg><div class="sbub">ایده!</div><div class="sc"><img class="slogo" id="slogo" alt=""><div class="sname">پین‌آرت</div><div class="slat" id="slat"></div></div></div>
-<main>
-<header class="mtop"><img src="" alt="" width="30" height="30" id="mtl"><b>پین‌آرت</b><button class="btn mav" aria-label="من"></button><button class="btn" id="theme" data-ic="theme" aria-label="روشن یا تاریک"></button></header><header class="mbar" id="mbar"></header><div class="mdd" id="mdd" hidden></div>
+<header class="mbar" id="mbar"></header><div class="mdd" id="mdd" hidden></div>
+<div class="win" id="win"><aside class="sb" id="sb"></aside><div class="wmain"><div class="tb" id="tb"></div><div class="wscroll"><main>
+<header class="mtop"><img src="" alt="" width="30" height="30" id="mtl"><b>پین‌آرت</b><button class="btn mav" aria-label="من"></button><button class="btn" id="theme" data-ic="theme" aria-label="روشن یا تاریک"></button></header>
 
 <section class="view enter" id="v-home">
 <h1 id="hello">سلام هنرمند</h1><p class="sub">امروز چی طراحی می‌کنی؟</p>
@@ -313,7 +353,7 @@ label .cs,.fields .cs,.wide .cs{flex:0 0 auto;width:100%}
 </section></section>
 <section class="view" id="v-me" hidden></section>
 <section class="view" id="v-tool" hidden><div class="row"><button class="btn" id="tback">→ بازگشت</button><h1 id="tt" style="margin:0"></h1></div><div id="tbody" style="margin-top:1rem"></div></section>
-</main>
+</main></div><div class="pb" id="pb"></div></div></div>
 
 <div class="more" id="more" hidden><div class="mvbg" id="mvbg"></div><aside class="mlist" id="mlist" aria-label="ابزارهای بیشتر"></aside></div>
 <div class="dock">
@@ -429,8 +469,10 @@ const GLY='<svg class="mg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)s.remove();else{s.onclick=()=>s.remove();setTimeout(()=>s.remove(),3400)}})();
 
 /* views */
+let curV='v-home',HIST=[],hi=-1,navH=false,rv=ls('rv','g');
+function pushH(id){if(navH)return;const s={v:id,rt,openF,mp,arc},t=HIST[hi];if(t&&t.v===id&&t.rt===rt&&t.openF===openF&&t.mp===mp&&t.arc===arc)return;HIST=HIST.slice(0,hi+1);HIST.push(s);hi=HIST.length-1}
 const VIEWS=['v-home','v-char','v-ref','v-pal','v-ch','v-me','v-tool'];
-function go(id){clearInterval(window.tm);clearInterval(window.ct);VIEWS.forEach(v=>{const e=$('#'+v);e.hidden=v!==id;if(v===id){e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')}});$$('.nb,#mmenu [data-v]').forEach(b=>b.classList.toggle('act',b.dataset.v===id));closeMore();scrollTo({top:0});if(id==='v-home')renderHome();if(id==='v-ref')renderRef();if(id==='v-ch')renderCh();if(id==='v-me')renderMe()}
+function go(id){curV=id;pushH(id);clearInterval(window.tm);clearInterval(window.ct);VIEWS.forEach(v=>{const e=$('#'+v);e.hidden=v!==id;if(v===id){e.classList.remove('enter');void e.offsetWidth;e.classList.add('enter')}});$$('.nb,#mmenu [data-v]').forEach(b=>b.classList.toggle('act',b.dataset.v===id));closeMore();scrollTo({top:0});if(id==='v-home')renderHome();if(id==='v-ref')renderRef();if(id==='v-ch')renderCh();if(id==='v-me')renderMe();renderSb();renderTb()}
 function showSub(s){go('v-char');$$('#v-char .sub2').forEach(x=>x.hidden=x!==s);$$('#cseg button').forEach(b=>b.classList.toggle('a',b.dataset.s===s.id))}
 Element.prototype.scrollIntoView=function(){const s=this.closest('.sub2');if(s)showSub(s);else scrollTo({top:0,behavior:'smooth'})};
 $$('.nb,#mmenu [data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -466,7 +508,7 @@ function renderRef(){$$('#rseg button').forEach(b=>b.classList.toggle('a',b.data
 if(rt==='ex'){const L=curList();h+=L.length?`<div class="rgrid">${L.map(tile).join('')}</div>`:'<div class="card empty">رفرنسی پیدا نشد. با دکمه‌های افزودن، تصویر، زیپ یا PDF اضافه کن.</div>'}
 else if(openF){const f=R.f.find(x=>x.id===openF);if(!f){openF=null;return renderRef()}const L=curList(),cv=cvr(f);h+=`<div class="fban" style="background-image:url('${cv?src(cv):''}')"><div class="fsh"></div><div class="fbi"><button class="btn" data-a="back">→ پوشه‌ها</button><button class="btn" data-a="cvm">${cvMode?'انصراف':'انتخاب سربرگ'}</button><button class="btn" data-a="delf">حذف پوشه</button></div><input id="fn" type="text" value="${esc(f.n)}" maxlength="60" aria-label="نام پوشه"></div>${cvMode?'<p class="sub">روی تصویر دلخواه بزن تا سربرگ پوشه شود</p>':''}${L.length?`<div class="rgrid">${L.map(tile).join('')}</div>`:'<div class="card empty">این پوشه خالی است. رفرنس را از اکسپلور منتقل کن یا مستقیم اضافه کن.</div>'}`}
 else h+=`<div class="row"><input id="nf" type="text" placeholder="نام پوشه جدید" maxlength="60" aria-label="نام پوشه جدید"><button class="btn pri" data-a="newf">ساخت پوشه</button></div><div class="fgrid">${R.f.map(f=>{const n=R.r.filter(r=>r.f===f.id).length;return `<button class="fold pop" data-f="${f.id}"><span class="cov">${cvImg(f)}</span><b>${esc(f.n)}</b><small>${fa(n)} رفرنس</small></button>`}).join('')}</div>`;
-b.innerHTML=h;$('#sRef').textContent=fa(R.r.length)}
+b.innerHTML=h;$('#sRef').textContent=fa(R.r.length);renderSb()}
 function delRefs(ids){const S=new Set(ids);R.r=R.r.filter(r=>!S.has(r.id));ids.forEach(id=>{delete IMG[id];idb('del',id)});SH.imgs=SH.imgs.filter(i=>!S.has(i));saveJ('sheet',SH);saveR()}
 $('#rbody').onclick=async e=>{const t=e.target.closest('[data-id],[data-f],[data-a]');if(!t)return;
 if(t.dataset.id){const id=t.dataset.id;if(cvMode){const f=R.f.find(x=>x.id===openF);if(f){f.cv=id;cvMode=false;saveR();renderRef();toast('سربرگ پوشه عوض شد')}return}if(selMode){SEL.has(id)?SEL.delete(id):SEL.add(id);return renderRef()}return openLB(id)}
@@ -790,7 +832,21 @@ paintAv();
 
 /* sliding tab bars */
 (()=>{let q=0;const fix=()=>{q=0;$$('.seg').forEach(s=>{const b=s.querySelector('button.a');if(!b||s.scrollWidth<=s.clientWidth+2)return;const r=b.getBoundingClientRect(),z=s.getBoundingClientRect(),d=(r.left+r.width/2)-(z.left+z.width/2);if(Math.abs(d)>6)s.scrollBy({left:d,behavior:'smooth'})})};new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fix)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})})();
-showSub($('#ideas'));go('v-home');initRefs();
+
+/* finder-style window (desktop) */
+const SBI=[['v-home','خانه'],['v-char','کاراکتر'],['v-ref','رفرنس‌ها'],['v-pal','پالت رنگ'],['v-ch','چالش تمرین'],['v-me','من و آرشیو']];
+const SVG_B='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">',IC_BK=SVG_B+'<path d="M15 5l-7 7 7 7"/></svg>',IC_FW=SVG_B+'<path d="M9 5l7 7-7 7"/></svg>',IC_GR=SVG_B+'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',IC_LS=SVG_B+'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>';
+function renderSb(){const s=$('#sb');if(!s)return;const fc=f=>R.r.filter(r=>r.f===f).length,ac=c=>AR.a.filter(a=>a.c===c).length,on=(c)=>c?' on':'';
+s.innerHTML=`<div class="tls"><i class="r" data-t="r" title="خانه"></i><i class="y" data-t="y" title="جمع کردن نوار کناری"></i><i class="g" data-t="g" title="تمام‌صفحه"></i></div><div class="sbh">پین‌آرت</div>${SBI.map(([v,n])=>`<button class="sbi${on(curV===v&&!(v==='v-ref'&&openF&&rt==='fo'))}" data-v="${v}">${ic(v==='v-me'?'v-char':v)}<span>${n}</span></button>`).join('')}<div class="sbh">پوشه‌های رفرنس</div>${R.f.map(f=>`<button class="sbi${on(curV==='v-ref'&&rt==='fo'&&openF===f.id)}" data-f="${f.id}">${ic('folder')}<span>${esc(f.n)}</span><em>${fa(fc(f.id))}</em></button>`).join('')}<button class="sbi" data-nf="1">${ic('add')}<span>پوشه جدید</span></button><div class="sbh">دسته‌های آرشیو</div>${AR.c.map(c=>`<button class="sbi${on(curV==='v-me'&&mp==='ar'&&arc===c)}" data-ac="${esc(c)}">${ic('v-ref')}<span>${esc(c)}</span><em>${fa(ac(c))}</em></button>`).join('')}<div class="sbh">ابزارها</div>${TK.map(k=>`<button class="sbi${on(curV==='v-tool'&&$('#tt').textContent===TOOLS[k][1])}" data-k="${k}">${ic(TOOLS[k][0])}<span>${TOOLS[k][1]}</span></button>`).join('')}`}
+$('#sb').onclick=e=>{const b=e.target.closest('[data-v],[data-f],[data-ac],[data-k],[data-nf],[data-t]');if(!b)return;const d=b.dataset;if(d.v)go(d.v);else if(d.f){rt='fo';openF=d.f;go('v-ref')}else if(d.ac){mp='ar';arc=d.ac;go('v-me')}else if(d.k)openTool(d.k);else if(d.nf){rt='fo';openF=null;go('v-ref');setTimeout(()=>$('#nf')&&$('#nf').focus(),60)}else if(d.t==='r')go('v-home');else if(d.t==='y')document.body.classList.toggle('sbc');else if(d.t==='g')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+function winTitle(){if(curV==='v-ref'){const f=rt==='fo'&&R.f.find(x=>x.id===openF);return f?f.n:'رفرنس‌ها'}if(curV==='v-tool')return $('#tt').textContent;if(curV==='v-me')return{pf:'پروفایل',ar:'آرشیو آثار',hp:'راهنما'}[mp];if(curV==='v-char'){const a=$('#cseg .a');return 'کاراکتر'+(a?' / '+a.textContent:'')}return(SBI.find(x=>x[0]===curV)||[0,''])[1]}
+function renderTb(){const t=$('#tb'),pb=$('#pb');if(!t)return;const ttl=winTitle(),vw=curV==='v-ref'||(curV==='v-me'&&mp==='ar'),n=curV==='v-ref'?(rt==='fo'&&!openF?R.f.length:curList().length):curV==='v-me'&&mp==='ar'?AR.a.length:null;
+t.innerHTML=`<div class="tbn"><button class="tbb" data-n="-1" ${hi>0?'':'disabled'} aria-label="قبلی">${IC_BK}</button><button class="tbb" data-n="1" ${hi<HIST.length-1?'':'disabled'} aria-label="بعدی">${IC_FW}</button></div><b class="tbt">${esc(ttl)}</b><div class="tbr">${vw?`<div class="tbs"><button data-rv="g" class="${rv==='g'?'on':''}" aria-label="شبکه‌ای">${IC_GR}</button><button data-rv="l" class="${rv==='l'?'on':''}" aria-label="فهرستی">${IC_LS}</button></div>`:''}<input id="tq" type="search" placeholder="جستجو در رفرنس‌ها" value="${esc(q)}" aria-label="جستجو"></div>`;
+pb.innerHTML=`<span>پین‌آرت / ${esc(ttl)}</span><span>${n!==null?fa(n)+' مورد':''}</span>`;document.body.classList.toggle('rvl',rv==='l')}
+$('#tb').onclick=e=>{const n=e.target.closest('[data-n]'),v=e.target.closest('[data-rv]');if(n&&!n.disabled){const j=hi+ +n.dataset.n;if(j<0||j>=HIST.length)return;hi=j;const s=HIST[j];rt=s.rt;openF=s.openF;mp=s.mp;arc=s.arc;navH=true;go(s.v);navH=false}if(v){rv=v.dataset.rv;lw('rv',rv);renderTb()}};
+$('#tb').addEventListener('input',e=>{if(e.target.id!=='tq')return;q=e.target.value.trim();rt='ex';openF=null;$('#q').value=q;if(curV!=='v-ref'){go('v-ref');const i=$('#tq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}else renderRef()});
+const _st=window.scrollTo.bind(window);window.scrollTo=function(...a){_st(...a);const w=document.querySelector('.wscroll');if(w&&w.clientHeight>0)w.scrollTop=0};
+showSub($('#ideas'));go('v-home');initRefs();HIST=HIST.slice(-1);hi=0;renderTb();
 </script>
 </body>
 </html>
